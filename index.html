@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soni Grampanchayat | Welcome</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="top-bar">
+        <span><i class="fas fa-phone-alt"></i> +91-7027-855692</span>
+        <span><i class="fas fa-envelope"></i> contact@sonigrampanchayat.in</span>
+    </div>
+
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-tree fa-2x" style="color: var(--primary-color);"></i>
+                <div>
+                    <h1>Soni <span>Village</span></h1>
+                    <small style="font-size: 0.8rem; color: #666; font-weight: normal;"
+                        data-i18n="office_subtitle">Grampanchayat Office</small>
+                </div>
+            </a>
+            <i class="fas fa-bars fa-lg" id="menu-btn" style="cursor: pointer; display: none;"></i>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active" data-i18n="nav_home" data-mr="मुख्य पृष्ठ">Home</a></li>
+                <li><a href="about.html" data-i18n="nav_about" data-mr="आमच्याबद्दल">About Us</a></li>
+                <li><a href="members.html" data-i18n="nav_members" data-mr="सदस्य">Members</a></li>
+                <li><a href="schemes.html" data-i18n="nav_schemes" data-mr="योजना">Schemes</a></li>
+                <li><a href="gallery.html" data-i18n="nav_gallery" data-mr="छायाचित्र">Gallery</a></li>
+                <li><a href="contact.html" data-i18n="nav_contact" data-mr="संपर्क">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Marquee Notice -->
+    <div class="notice-bar">
+        <span data-mr="ताज्या बातम्या:">Latest Notices:</span>
+        <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();"
+            data-mr="सोनी ग्रामपंचायत संकेतस्थळावर आपले स्वागत आहे">
+            <!-- Dynamic Content -->
+        </marquee>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 data-i18n="hero_title" data-mr="सोनी गावात आपले स्वागत आहे">Welcome to <span class="text-gradient">Soni
+                    Village</span></h2>
+            <p data-i18n="hero_desc" data-mr="समृद्धी, शाश्वतता आणि डिजिटल प्रशासनाकडे वाटचाल.">Moving towards
+                prosperity, sustainability, and digital governance.</p>
+            <a href="about.html" class="btn btn-primary" data-i18n="btn_know_more" data-mr="अधिक जाणून घ्या">Know
+                More</a>
+        </div>
+    </section>
+
+    <!-- Image Slider Section -->
+    <section class="image-slider-section">
+        <div class="section-title" style="margin-bottom: 2rem;" data-mr="गावाची झलक">Village Glimpses</div>
+        <div class="slider-container" id="imageSlider">
+            <!-- Dynamic Images -->
+            <div class="slider-item">
+                <img src="https://via.placeholder.com/300x200?text=Soni+Village" alt="Village"
+                    onerror="this.src='https://via.placeholder.com/300x200?text=Image+Not+Found'">
+            </div>
+            <div class="slider-item">
+                <img src="https://via.placeholder.com/300x200?text=Temple" alt="Temple"
+                    onerror="this.src='https://via.placeholder.com/300x200?text=Image+Not+Found'">
+            </div>
+            <div class="slider-item">
+                <img src="https://via.placeholder.com/300x200?text=School" alt="School"
+                    onerror="this.src='https://via.placeholder.com/300x200?text=Image+Not+Found'">
+            </div>
+            <div class="slider-item">
+                <img src="https://via.placeholder.com/300x200?text=Farms" alt="Farms"
+                    onerror="this.src='https://via.placeholder.com/300x200?text=Image+Not+Found'">
+            </div>
+            <div class="slider-item">
+                <img src="https://via.placeholder.com/300x200?text=Office" alt="Office"
+                    onerror="this.src='https://via.placeholder.com/300x200?text=Image+Not+Found'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links / Features -->
+    <section class="section">
+        <h2 class="section-title" data-i18n="title_public_services" data-mr="सार्वजनिक सेवा">Public Services</h2>
+        <div class="grid-3">
+            <div class="card">
+                <div
+                    style="background:var(--primary-color); height:150px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fas fa-landmark fa-4x" style="color:white;"></i>
+                </div>
+                <div class="card-content">
+                    <h3 data-i18n="card_admin" data-mr="प्रशासकीय">Administrative</h3>
+                    <p data-i18n="card_admin_desc" data-mr="जन्म दाखला, मृत्यू दाखला आणि इतर अधिकृत कागदपत्रे.">Birth
+                        certificate, death certificate, and other official documents
+                        issuance.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div
+                    style="background:var(--secondary-color); height:150px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fas fa-hand-holding-water fa-4x" style="color:var(--text-dark);"></i>
+                </div>
+                <div class="card-content">
+                    <h3 data-i18n="card_water" data-mr="पाणी पुरवठा">Water Supply</h3>
+                    <p data-i18n="card_water_desc" data-mr="दररोजच्या पाणी पुरवठ्याच्या वेळा आणि देखभाल माहिती.">
+                        Information regarding daily water supply timings and maintenance.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div
+                    style="background:var(--primary-color); height:150px; display:flex; align-items:center; justify-content:center;">
+                    <i class="fas fa-seedling fa-4x" style="color:white;"></i>
+                </div>
+                <div class="card-content">
+                    <h3 data-i18n="card_agri" data-mr="कृषी">Agriculture</h3>
+                    <p data-i18n="card_agri_desc" data-mr="शेतकऱ्यांसाठी नवीनतम योजना आणि अनुदाने.">Latest schemes and
+                        subsidies for farmers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3 data-mr="सोनी ग्रामपंचायत"><span class="text-gradient">Soni Grampanchayat</span></h3>
+                <p data-i18n="footer_slogan" data-mr="आमच्या गावाच्या विकास आणि कल्याणासाठी कटिबद्ध.">Committed to the
+                    development and welfare of our village.</p>
+            </div>
+            <div>
+                <h3 data-i18n="footer_quick_links" data-mr="महत्त्वाचे दुवे" style="color: var(--text-main);">Quick
+                    Links</h3>
+                <ul style="list-style:none;">
+                    <li><a href="about.html" data-i18n="nav_about" data-mr="आमच्याबद्दल">History</a></li>
+                    <li><a href="schemes.html" data-i18n="nav_schemes" data-mr="योजना">Govt Schemes</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact" data-mr="संपर्क">Emergency Contacts</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-i18n="footer_contact" data-mr="संपर्क माहिती">Contact Info</h3>
+                <p>
+                    <span data-i18n="addr_text" data-mr="ग्रामपंचायत कार्यालय, सोनी, ता: मिरज, जि: सांगली">Grampanchayat
+                        Office, Soni, Tal: Miraj, Dist: Sangli</span>
+                </p>
+                <p>PIN: 123456</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Soni Grampanchayat. All steps reserved.
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Load Notices Dynamically
+        const marqueePath = document.querySelector('.notice-bar marquee');
+
+        async function loadNotices() {
+            const notices = await DataManager.getNotices();
+            if (notices.length > 0) {
+                const translatedNotices = notices.map(n => {
+                    if (LangManager.currentLang === 'mr') {
+                        return n.text_mr || n.text_en;
+                    }
+                    return n.text_en;
+                });
+                marqueePath.innerText = translatedNotices.join("  |  ");
+            } else {
+                if (LangManager.currentLang === 'mr') {
+                    marqueePath.innerText = "सोनी ग्रामपंचायत संकेतस्थळावर आपले स्वागत आहे";
+                } else {
+                    marqueePath.innerText = "Welcome to Soni Grampanchayat Website";
+                }
+            }
+        }
+
+        // Load Gallery Slider
+        async function loadSlider() {
+            const slider = document.getElementById('imageSlider');
+            const images = await DataManager.getGallery();
+
+            if (images && images.length > 0) {
+                // Duplicate images to create continuous scroll effect
+                const slides = [...images, ...images].map(img => `
+                    <div class="slider-item">
+                        <img src="${img.image_url.startsWith('http') ? img.image_url : (API_URL.replace('/api', '') + img.image_url)}" 
+                             alt="${img.caption}" 
+                             onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+                        <div class="slider-caption">
+                             <span data-mr="${img.caption_mr}">${img.caption}</span>
+                        </div>
+                    </div>
+                `).join('');
+                slider.innerHTML = slides;
+            }
+        }
+
+        // Hero Background Slider
+        async function loadHeroSlider() {
+            const heroSection = document.querySelector('.hero');
+            const images = await DataManager.getHeroImages();
+
+            if (images && images.length > 0) {
+                let currentIndex = 0;
+                const imageUrls = images.map(img => img.image_url.startsWith('http') ? img.image_url : (API_URL.replace('/api', '') + img.image_url));
+
+                // Set initial background
+                heroSection.style.backgroundImage = `url('${imageUrls[0]}')`;
+
+                if (imageUrls.length > 1) {
+                    setInterval(() => {
+                        currentIndex = (currentIndex + 1) % imageUrls.length;
+                        heroSection.style.backgroundImage = `url('${imageUrls[currentIndex]}')`;
+                    }, 5000); // Change every 5 seconds
+                }
+            }
+        }
+
+        loadNotices();
+        loadSlider();
+        loadHeroSlider();
+        window.addEventListener('languageChanged', loadNotices);
+    </script>
+</body>
+
+</html>

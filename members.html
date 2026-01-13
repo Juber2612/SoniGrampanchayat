@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members | Soni Grampanchayat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .member-card {
+            background: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .member-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #eee;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #ccc;
+        }
+
+        .role {
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="top-bar">
+        <span><i class="fas fa-phone-alt"></i> +91-XXXX-XXXXXX</span>
+        <span><i class="fas fa-envelope"></i> contact@sonigrampanchayat.in</span>
+    </div>
+
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-tree fa-2x" style="color: var(--primary-color);"></i>
+                <div>
+                    <h1>Soni <span>Village</span></h1>
+                    <small style="font-size: 0.8rem; color: #666; font-weight: normal;"
+                        data-i18n="office_subtitle">Grampanchayat Office</small>
+                </div>
+            </a>
+            <i class="fas fa-bars fa-lg" id="menu-btn" style="cursor: pointer; display: none;"></i>
+            <ul class="nav-links">
+                <li><a href="index.html" data-mr="मुख्य पृष्ठ">Home</a></li>
+                <li><a href="about.html" data-mr="आमच्याबद्दल">About Us</a></li>
+                <li><a href="members.html" class="active" data-mr="सदस्य">Members</a></li>
+                <li><a href="schemes.html" data-mr="योजना">Schemes</a></li>
+                <li><a href="gallery.html" data-mr="छायाचित्र">Gallery</a></li>
+                <li><a href="contact.html" data-mr="संपर्क">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="section">
+        <h2 class="section-title" data-mr="ग्रामपंचायत सदस्य">Grampanchayat Members</h2>
+
+        <div class="members-grid" id="membersContainer">
+            <!-- Members Rendered Here -->
+        </div>
+
+        <p style="text-align: center; margin-top: 2rem; color: #666;" data-mr="अद्याप कोणतेही सदस्य अपडेट केलेले नाहीत">
+            No members updated yet.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3 data-mr="सोनी ग्रामपंचायत">Soni Grampanchayat</h3>
+                <p data-mr="आमच्या गावाच्या विकास आणि कल्याणासाठी कटिबद्ध.">Committed to the development and welfare of
+                    our village.</p>
+            </div>
+            <div>
+                <h3 data-mr="महत्त्वाचे दुवे">Quick Links</h3>
+                <ul style="list-style:none;">
+                    <li><a href="about.html" data-mr="आमच्याबद्दल">History</a></li>
+                    <li><a href="schemes.html" data-mr="योजना">Govt Schemes</a></li>
+                    <li><a href="contact.html" data-mr="संपर्क">Emergency Contacts</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-mr="संपर्क माहिती">Contact Info</h3>
+                <p data-mr="ग्रामपंचायत कार्यालय, सोनी">Grampanchayat Office, Soni</p>
+                <p>Tal: Miraj, Dist: Sangli</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Soni Grampanchayat. All steps reserved.
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        const container = document.getElementById('membersContainer');
+
+        async function renderMembers() {
+            container.innerHTML = '<p>Loading...</p>';
+            const members = await DataManager.getMembers();
+
+            if (members.length === 0) {
+                container.innerHTML = '<p data-i18n="no_members">No members updated yet.</p>';
+            } else {
+                container.innerHTML = members.map(m => {
+                    const displayName = LangManager.translate(m, 'name');
+                    const displayRole = LangManager.translate(m, 'role');
+                    const imgSrc = m.image || 'img/palo.jpg';
+
+                    return `
+                    <div class="member-card">
+                        <div class="member-img">
+                            <img src="${imgSrc}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;" onerror="this.src='img/palo.jpg'; this.style.display='none'; this.parentElement.innerHTML='<i class=\\'fas fa-user-tie\\'></i>'">
+                        </div>
+                        <h3>${displayName}</h3>
+                        <span class="role">${displayRole}</span>
+                    </div>
+                `}).join('');
+            }
+        }
+
+        renderMembers();
+        window.addEventListener('languageChanged', renderMembers);
+    </script>
+</body>
+
+</html>

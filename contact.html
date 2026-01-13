@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Soni Grampanchayat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            align-items: stretch;
+            /* Ensure both columns match height */
+        }
+
+        .contact-form,
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 150px;
+        }
+
+        .map-container {
+            width: 100%;
+            /* Removed fixed height 100% causing overflow */
+            flex-grow: 1;
+            /* Fill remaining space */
+            min-height: 300px;
+            /* Minimum guaranteed height */
+            background: #eee;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            margin-top: auto;
+            /* Push to bottom if space permits */
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <span><i class="fas fa-phone-alt"></i> +91-XXXX-XXXXXX</span>
+        <span><i class="fas fa-envelope"></i> contact@sonigrampanchayat.in</span>
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-tree fa-2x" style="color: var(--primary-color);"></i>
+                <div>
+                    <h1>Soni <span>Village</span></h1>
+                    <small style="font-size: 0.8rem; color: #666; font-weight: normal;">Grampanchayat Office</small>
+                </div>
+            </a>
+            <i class="fas fa-bars fa-lg" id="menu-btn" style="cursor: pointer; display: none;"></i>
+            <ul class="nav-links">
+                <li><a href="index.html" data-mr="मुख्य पृष्ठ">Home</a></li>
+                <li><a href="about.html" data-mr="आमच्याबद्दल">About Us</a></li>
+                <li><a href="members.html" data-mr="सदस्य">Members</a></li>
+                <li><a href="schemes.html" data-mr="योजना">Schemes</a></li>
+                <li><a href="gallery.html" data-mr="छायाचित्र">Gallery</a></li>
+                <li><a href="contact.html" class="active" data-mr="संपर्क">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="section">
+        <h2 class="section-title" data-mr="संपर्क साधा">Contact Us</h2>
+
+        <div class="contact-container">
+            <div class="contact-form">
+                <h3 style="margin-bottom: 1.5rem;" data-mr="आम्हाला संदेश पाठवा">Send us a message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name" data-mr="आपले नाव">Your Name</label>
+                        <input type="text" id="name" required placeholder="Enter your name" data-mr="आपले नाव">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-mr="ई-मेल पत्ता">Email Address</label>
+                        <input type="email" id="email" required placeholder="Enter your email" data-mr="ई-मेल पत्ता">
+                    </div>
+                    <div class="form-group">
+                        <label for="message" data-mr="संदेश">Message</label>
+                        <textarea id="message" required placeholder="How can we help you?"
+                            data-mr="आपण कशी मदत करू शकतो?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-mr="संदेश पाठवा">Send Message</button>
+                </form>
+                <div id="formStatus" style="margin-top: 1rem; display: none; padding: 1rem; border-radius: 4px;"></div>
+
+                <script>
+                    document.getElementById('contactForm').onsubmit = async (e) => {
+                        e.preventDefault();
+                        const btn = e.target.querySelector('button');
+                        const status = document.getElementById('formStatus');
+
+                        const data = {
+                            name: document.getElementById('name').value,
+                            email: document.getElementById('email').value,
+                            message: document.getElementById('message').value
+                        };
+
+                        btn.disabled = true;
+                        btn.innerText = 'Sending...';
+
+                        try {
+                            await DataManager.submitContact(data);
+                            status.style.display = 'block';
+                            status.style.background = '#d1fae5';
+                            status.style.color = '#065f46';
+                            status.innerText = 'Message sent successfully!';
+                            e.target.reset();
+                        } catch (err) {
+                            status.style.display = 'block';
+                            status.style.background = '#fee2e2';
+                            status.style.color = '#991b1b';
+                            status.innerText = 'Failed to send message.';
+                            console.error(err);
+                        } finally {
+                            btn.disabled = false;
+                            btn.innerText = 'Send Message';
+                        }
+                    };
+                </script>
+            </div>
+
+            <div class="contact-info">
+                <h3 style="margin-bottom: 1.5rem;" data-mr="कार्यालयास भेट द्या">Visit Office</h3>
+                <p style="margin-bottom: 1rem;">
+                    <i class="fas fa-map-marker-alt" style="color:var(--primary-color); width: 20px;"></i>
+                    <strong data-mr="पत्ता:">Address:</strong><br>
+                    <span data-mr="ग्रामपंचायत कार्यालय, सोनी, ता. मिरज, जि. सांगली, महाराष्ट्र - ४१६४२८">Grampanchayat
+                        Office, Soni, Tal: Miraj, Dist: Sangli, Maharashtra -
+                        416428</span>
+                </p>
+
+                <p style="margin-bottom: 1rem;">
+                    <i class="fas fa-phone" style="color:var(--primary-color); width: 20px;"></i>
+                    <strong data-mr="फोन:">Phone:</strong><br>
+                    +91 123 456 7890
+                </p>
+
+                <p style="margin-bottom: 2rem;">
+                    <i class="fas fa-envelope" style="color:var(--primary-color); width: 20px;"></i>
+                    <strong data-mr="ई-मेल:">Email:</strong><br>
+                    sarpanch@sonivillage.in
+                </p>
+
+                <div class="map-container" style="padding:0; overflow:hidden;">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15265.526978426036!2d74.675!3d16.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc1226c0422c505%3A0x77d1385472343868!2sSoni%2C%20Maharashtra%20416428!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3 data-mr="सोनी ग्रामपंचायत">Soni Grampanchayat</h3>
+                <p data-mr="आमच्या गावाच्या विकास आणि कल्याणासाठी कटिबद्ध.">Committed to the development and welfare of
+                    our village.</p>
+            </div>
+            <div>
+                <h3 data-mr="महत्त्वाचे दुवे">Quick Links</h3>
+                <ul style="list-style:none;">
+                    <li><a href="about.html" data-mr="आमच्याबद्दल">History</a></li>
+                    <li><a href="schemes.html" data-mr="योजना">Govt Schemes</a></li>
+                    <li><a href="contact.html" data-mr="संपर्क">Emergency Contacts</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-mr="संपर्क माहिती">Contact Info</h3>
+                <p data-mr="ग्रामपंचायत कार्यालय, सोनी">Grampanchayat Office, Soni</p>
+                <p>Tal: Miraj, Dist: Sangli</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Soni Grampanchayat. All steps reserved.
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

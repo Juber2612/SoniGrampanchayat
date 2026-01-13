@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Slider | Soni Grampanchayat</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <button class="mobile-toggle" onclick="AdminApp.toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar"></nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Hero Slider Images</h2>
+            <button class="btn-add" onclick="AdminApp.openModal('addModal')"><i class="fas fa-plus"></i> Add New
+                Image</button>
+        </div>
+
+        <div class="gallery-grid" id="heroGrid">
+            <!-- Images Rendered Here -->
+        </div>
+    </main>
+
+    <!-- Add Image Modal -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Hero Image</h3>
+                <span class="close-modal" onclick="AdminApp.closeModal('addModal')">&times;</span>
+            </div>
+            <form id="addHeroForm">
+                <div class="form-group">
+                    <label>Select Image (Landscape preferred)</label>
+                    <input type="file" id="heroImage" accept="image/*" required>
+                </div>
+                <button type="submit" class="btn-submit">Upload Image</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        AdminApp.renderSidebar('hero');
+
+        const grid = document.getElementById('heroGrid');
+        const form = document.getElementById('addHeroForm');
+
+        async function render() {
+            grid.innerHTML = '<p>Loading...</p>';
+            const images = await DataManager.getHeroImages();
+
+            if (images.length === 0) {
+                grid.innerHTML = '<p>No header images found.</p>';
+                return;
+            }
+
+            grid.innerHTML = images.map(img => `
+                <div class="gallery-card">
+                    <img src="${img.image_url.startsWith('http') ? img.image_url : (API_URL.replace('/api', '') + img.image_url)}" alt="Hero Image">
+                    <div class="gallery-actions">
+                        <button class="btn-delete" onclick="remove(${img.id})"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+            btn.innerText = 'Uploading...';
+
+            const file = document.getElementById('heroImage').files[0];
+            const formData = new FormData();
+            formData.append('image', file);
+
+            try {
+                await DataManager.addHeroImage(formData);
+                AdminApp.closeModal('addModal');
+                form.reset();
+                render();
+            } catch (err) {
+                alert('Failed to upload image');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Upload Image';
+            }
+        };
+
+        window.remove = async (id) => {
+            if (confirm('Delete this background image?')) {
+                await DataManager.deleteHeroImage(id);
+                render();
+            }
+        };
+
+        render();
+    </script>
+</body>
+
+</html>

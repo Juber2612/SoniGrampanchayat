@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Members | Soni Grampanchayat</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <button class="mobile-toggle" onclick="AdminApp.toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar"></nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Manage Members</h2>
+            <button class="btn btn-primary" onclick="AdminApp.openModal('addModal')">+ Add Member</button>
+        </div>
+
+        <div class="table-container">
+            <table class="common-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="memberList">
+                    <!-- Members Rendered Here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Member</h3>
+                <span class="close-modal" onclick="AdminApp.closeModal('addModal')"><i class="fas fa-times"></i></span>
+            </div>
+            <form id="addMemberForm">
+                <div class="form-group">
+                    <label>Title / Salutation</label>
+                    <select id="memTitle"
+                        style="padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; width: 100%;">
+                        <option value="Mr">Mr (Shri/श्री)</option>
+                        <option value="Mrs">Mrs (Sou/सौ)</option>
+                        <option value="Miss">Miss (Kum/कु)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Profile Image</label>
+                    <div style="display:flex; gap:15px; margin-bottom:10px;">
+                        <label><input type="radio" name="imgType" value="url" checked onchange="toggleImageInput()">
+                            Image URL</label>
+                        <label><input type="radio" name="imgType" value="upload" onchange="toggleImageInput()"> Upload
+                            File</label>
+                    </div>
+                    <div id="urlInputContainer">
+                        <input type="url" id="memImage" placeholder="https://example.com/photo.jpg"
+                            style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:4px;">
+                    </div>
+                    <div id="fileInputContainer" style="display:none;">
+                        <input type="file" id="memImageFile" accept="image/*"
+                            style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:4px;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Name (English)</label>
+                    <input type="text" id="memName" required placeholder="e.g. Rahul Patil">
+                </div>
+                <div class="form-group">
+                    <label>Name (Marathi)</label>
+                    <input type="text" id="memNameMr" required placeholder="उदा. श्री. राहुल पाटील">
+                </div>
+                <div class="form-group">
+                    <label>Role (English)</label>
+                    <select id="memRole">
+                        <option value="Sarpanch">Sarpanch</option>
+                        <option value="Deputy Sarpanch">Deputy Sarpanch</option>
+                        <option value="Gram Sevak">Gram Sevak</option>
+                        <option value="Member">Member</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Role (Marathi)</label>
+                    <select id="memRoleMr">
+                        <option value="सरपंच">सरपंच</option>
+                        <option value="उपसरपंच">उपसरपंच</option>
+                        <option value="ग्रामसेवक">ग्रामसेवक</option>
+                        <option value="सदस्य">सदस्य</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Member</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/transliteration.js"></script>
+    <script>
+        AdminApp.renderSidebar('members');
+
+        // Enable transliteration
+        Transliteration.enable('memNameMr');
+
+        function toggleImageInput() {
+            const type = document.querySelector('input[name="imgType"]:checked').value;
+            document.getElementById('urlInputContainer').style.display = type === 'url' ? 'block' : 'none';
+            document.getElementById('fileInputContainer').style.display = type === 'upload' ? 'block' : 'none';
+        }
+
+        const form = document.getElementById('addMemberForm');
+        const list = document.getElementById('memberList');
+
+        async function render() {
+            list.innerHTML = '<tr><td colspan="3">Loading...</td></tr>';
+            const members = await DataManager.getMembers();
+            list.innerHTML = members.map((m, index) => `
+                <tr>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="${m.image || '../img/palo.jpg'}" style="width:40px; height:40px; border-radius:50%; object-fit:cover;" onerror="this.src='../img/palo.jpg'">
+                            <div>
+                                <strong>${m.name}</strong><br>
+                                <small style="color:#6b7280;">${m.name_mr || '-'}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        ${m.role}<br>
+                        <small style="color:#6b7280;">${m.role_mr || '-'}</small>
+                    </td>
+                    <td>
+                        <button class="btn-delete" onclick="remove(${m.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+
+            try {
+                const title = document.getElementById('memTitle').value;
+                const rawNameEn = document.getElementById('memName').value;
+                const rawNameMr = document.getElementById('memNameMr').value;
+
+                let prefixEn = "", prefixMr = "";
+                if (title === 'Mr') { prefixEn = "Shri. "; prefixMr = "श्री. "; }
+                else if (title === 'Mrs') { prefixEn = "Sou. "; prefixMr = "सौ. "; }
+                else if (title === 'Miss') { prefixEn = "Kum. "; prefixMr = "कु. "; }
+
+                const finalNameEn = rawNameEn.toLowerCase().startsWith(prefixEn.toLowerCase().trim()) ? rawNameEn : (prefixEn + rawNameEn);
+                const finalNameMr = rawNameMr.startsWith(prefixMr.trim()) ? rawNameMr : (prefixMr + rawNameMr);
+
+                const imgType = document.querySelector('input[name="imgType"]:checked').value;
+
+                const newMember = {
+                    name: finalNameEn,
+                    name_mr: finalNameMr,
+                    role: document.getElementById('memRole').value,
+                    role_mr: document.getElementById('memRoleMr').value,
+                    image_type: imgType,
+                    image_url: document.getElementById('memImage').value
+                };
+
+                if (imgType === 'upload') {
+                    const fileInput = document.getElementById('memImageFile');
+                    if (fileInput.files.length > 0) {
+                        newMember.imageFile = fileInput.files[0];
+                    }
+                }
+
+                await DataManager.addMember(newMember);
+                form.reset();
+                // Reset to default view
+                document.querySelector('input[name="imgType"][value="url"]').checked = true;
+                toggleImageInput();
+
+                AdminApp.closeModal('addModal');
+                render();
+                alert('Member added successfully!');
+            } catch (error) {
+                console.error(error);
+                alert('Failed to add member: ' + error.message);
+            }
+        };
+
+        window.remove = async (id) => {
+            if (confirm('Delete this member?')) {
+                await DataManager.deleteMember(id);
+                render();
+            }
+        };
+
+        render();
+    </script>
+</body>
+
+</html>

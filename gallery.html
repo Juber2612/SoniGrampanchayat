@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Soni Grampanchayat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <span><i class="fas fa-phone-alt"></i> +91-XXXX-XXXXXX</span>
+        <span><i class="fas fa-envelope"></i> contact@sonigrampanchayat.in</span>
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-tree fa-2x" style="color: var(--primary-color);"></i>
+                <div>
+                    <h1>Soni <span>Village</span></h1>
+                    <small style="font-size: 0.8rem; color: #666; font-weight: normal;"
+                        data-i18n="office_subtitle">Grampanchayat Office</small>
+                </div>
+            </a>
+            <i class="fas fa-bars fa-lg" id="menu-btn" style="cursor: pointer; display: none;"></i>
+            <ul class="nav-links">
+                <li><a href="index.html" data-mr="मुख्य पृष्ठ">Home</a></li>
+                <li><a href="about.html" data-mr="आमच्याबद्दल">About Us</a></li>
+                <li><a href="members.html" data-mr="सदस्य">Members</a></li>
+                <li><a href="schemes.html" data-mr="योजना">Schemes</a></li>
+                <li><a href="gallery.html" class="active" data-mr="छायाचित्र">Gallery</a></li>
+                <li><a href="contact.html" data-mr="संपर्क">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="section">
+        <h2 class="section-title" data-mr="छायाचित्र दालन">Photo Gallery</h2>
+        <p class="section-desc" data-mr="सोनी गावातील विकास कामे आणि कार्यक्रमांचे क्षणचित्रे.">Glimpses of development
+            works and events in Soni village.</p>
+
+        <div class="gallery-grid" id="galleryContainer">
+            <!-- Gallery Rendered Here -->
+        </div>
+
+        <p style="text-align: center; margin-top: 2rem; color: #666;" data-mr="अद्याप छायाचित्रे उपलब्ध नाहीत.">No
+            photos added yet.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3 data-mr="सोनी ग्रामपंचायत">Soni Grampanchayat</h3>
+                <p data-mr="आमच्या गावाच्या विकास आणि कल्याणासाठी कटिबद्ध.">Committed to the development and welfare of
+                    our village.</p>
+            </div>
+            <div>
+                <h3 data-mr="महत्त्वाचे दुवे">Quick Links</h3>
+                <ul style="list-style:none;">
+                    <li><a href="about.html" data-mr="आमच्याबद्दल">History</a></li>
+                    <li><a href="schemes.html" data-mr="योजना">Govt Schemes</a></li>
+                    <li><a href="contact.html" data-mr="संपर्क">Emergency Contacts</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-mr="संपर्क माहिती">Contact Info</h3>
+                <p data-mr="ग्रामपंचायत कार्यालय, सोनी">Grampanchayat Office, Soni</p>
+                <p>Tal: Miraj, Dist: Sangli</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Soni Grampanchayat. All steps reserved.
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        const container = document.getElementById('galleryContainer');
+
+        async function renderGallery() {
+            container.innerHTML = '<p>Loading...</p>';
+            const gallery = await DataManager.getGallery();
+
+            if (gallery.length === 0) {
+                container.innerHTML = '<p data-i18n="no_gallery">No photos added yet.</p>';
+            } else {
+                container.innerHTML = '';
+                gallery.forEach(g => {
+                    const div = document.createElement('div');
+                    div.className = 'gallery-item';
+                    const imgSrc = g.image || 'https://via.placeholder.com/300?text=No+Image';
+                    const displayCaption = LangManager.translate(g, 'caption');
+
+                    div.innerHTML = `
+                        <img src="${imgSrc}" alt="${g.caption}">
+                        <div class="gallery-caption">${displayCaption}</div>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+        }
+
+        renderGallery();
+        window.addEventListener('languageChanged', renderGallery);
+    </script>
+</body>
+
+</html>

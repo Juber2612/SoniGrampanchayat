@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Gallery | Soni Grampanchayat</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <button class="mobile-toggle" onclick="AdminApp.toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar"></nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Manage Gallery</h2>
+            <button class="btn btn-primary" onclick="AdminApp.openModal('addModal')">+ Add Photo</button>
+        </div>
+
+        <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+            <h3 style="margin-top:0; margin-bottom: 1.5rem; color: var(--text-dark);">Photo Gallery</h3>
+            <div class="gallery-grid" id="galleryList">
+                <!-- Rendered Images -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Photo</h3>
+                <span class="close-modal" onclick="AdminApp.closeModal('addModal')"><i class="fas fa-times"></i></span>
+            </div>
+            <form id="addGalleryForm">
+                <div class="form-group">
+                    <label>Image Source</label>
+                    <div style="display:flex; gap:15px; margin-bottom:10px;">
+                        <label><input type="radio" name="imgType" value="url" checked onchange="toggleImageInput()">
+                            Image URL</label>
+                        <label><input type="radio" name="imgType" value="upload" onchange="toggleImageInput()"> Upload
+                            File</label>
+                    </div>
+                    <div id="urlInputContainer">
+                        <input type="url" id="imgUrl" placeholder="https://example.com/image.jpg"
+                            style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:4px;">
+                    </div>
+                    <div id="fileInputContainer" style="display:none;">
+                        <input type="file" id="imgFile" accept="image/*"
+                            style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:4px;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Caption (English)</label>
+                    <input type="text" id="imgCaption" placeholder="Brief caption..." required>
+                </div>
+                <div class="form-group">
+                    <label>Caption (Marathi)</label>
+                    <input type="text" id="imgCaptionMr" placeholder="मराठीत माहिती..." required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Photo</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/transliteration.js"></script>
+    <script>
+        AdminApp.renderSidebar('gallery');
+
+        // Enable transliteration
+        Transliteration.enable('imgCaptionMr');
+
+        const form = document.getElementById('addGalleryForm');
+        const list = document.getElementById('galleryList');
+
+        function toggleImageInput() {
+            const type = document.querySelector('input[name="imgType"]:checked').value;
+            document.getElementById('urlInputContainer').style.display = type === 'url' ? 'block' : 'none';
+            document.getElementById('fileInputContainer').style.display = type === 'upload' ? 'block' : 'none';
+        }
+
+        async function render() {
+            list.innerHTML = '<div>Loading...</div>';
+            const gallery = await DataManager.getGallery();
+
+            if (gallery.length === 0) {
+                list.innerHTML = '<p>No photos added.</p>';
+                return;
+            }
+
+            list.innerHTML = gallery.map((g, index) => `
+                <div class="gallery-item">
+                    <div style="position:relative;">
+                        <img src="${g.image}" alt="${g.caption}">
+                        <div class="overlay">
+                             <button class="btn-delete" onclick="remove(${g.id})" style="background: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gallery-content">
+                        <strong>${g.caption}</strong><br>
+                        <small style="color: var(--primary-color)">${g.caption_mr || '-'}</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+
+            const imgType = document.querySelector('input[name="imgType"]:checked').value;
+
+            const newImage = {
+                image_url: document.getElementById('imgUrl').value,
+                image_type: imgType,
+                caption: document.getElementById('imgCaption').value,
+                caption_mr: document.getElementById('imgCaptionMr').value
+            };
+
+            if (imgType === 'upload') {
+                const fileInput = document.getElementById('imgFile');
+                if (fileInput.files.length > 0) {
+                    newImage.imageFile = fileInput.files[0];
+                }
+            }
+
+            await DataManager.addGallery(newImage);
+            form.reset();
+            // Reset to default view
+            document.querySelector('input[name="imgType"][value="url"]').checked = true;
+            toggleImageInput();
+
+            AdminApp.closeModal('addModal');
+            render();
+        };
+
+        window.remove = async (id) => {
+            if (confirm('Delete this photo?')) {
+                await DataManager.deleteGallery(id);
+                render();
+            }
+        };
+
+        render();
+    </script>
+</body>
+
+</html>

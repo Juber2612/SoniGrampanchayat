@@ -1,0 +1,17 @@
+{
+  "name": "soni-grampanchayat-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Soni Grampanchayat",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup-db": "node setup_db.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "multer": "^2.0.2",
+    "mysql2": "^3.16.0"
+  }
+}

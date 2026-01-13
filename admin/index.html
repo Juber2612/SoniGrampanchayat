@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Soni Grampanchayat</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <button class="mobile-toggle" onclick="AdminApp.toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar"></nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Dashboard Overview</h2>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3 id="noticeCount">0</h3>
+                    <p>Notices</p>
+                </div>
+                <div class="stat-icon"><i class="fas fa-bullhorn"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3 id="memberCount">0</h3>
+                    <p>Members</p>
+                </div>
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3 id="schemeCount">0</h3>
+                    <p>Schemes</p>
+                </div>
+                <div class="stat-icon"><i class="fas fa-hand-holding-heart"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3 id="galleryCount">0</h3>
+                    <p>Photos</p>
+                </div>
+                <div class="stat-icon"><i class="fas fa-images"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3 id="messageCount">0</h3>
+                    <p>Messages</p>
+                </div>
+                <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+            </div>
+        </div>
+
+        <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+            <h3 style="margin-top:0; color:var(--primary-color)"><i class="fas fa-info-circle"></i> Welcome Admin</h3>
+            <p style="color:#4b5563; margin-bottom:0">Use the sidebar menu to manage the content of the Soni
+                Grampanchayat website. Changes made here will be instantly visible to all visitors.</p>
+        </div>
+    </main>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        // Init Sidebar
+        AdminApp.renderSidebar('dashboard');
+
+        // Load Stats
+        async function loadStats() {
+            const notices = await DataManager.getNotices();
+            document.getElementById('noticeCount').innerText = notices.length;
+
+            const members = await DataManager.getMembers();
+            document.getElementById('memberCount').innerText = members.length;
+
+            const schemes = await DataManager.getSchemes();
+            document.getElementById('schemeCount').innerText = schemes.length;
+
+            const gallery = await DataManager.getGallery();
+            document.getElementById('galleryCount').innerText = gallery.length;
+
+            const messages = await DataManager.getMessages();
+            document.getElementById('messageCount').innerText = messages.length;
+        }
+        loadStats();
+    </script>
+</body>
+
+</html>

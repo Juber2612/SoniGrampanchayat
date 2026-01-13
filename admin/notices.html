@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Notices | Soni Grampanchayat</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <button class="mobile-toggle" onclick="AdminApp.toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar"></nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Manage Notices</h2>
+            <button class="btn btn-primary" onclick="AdminApp.openModal('addModal')">+ Add Notice</button>
+        </div>
+
+        <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+            <h3 style="margin-top:0; margin-bottom: 1.5rem; color: var(--text-dark);">Active Notices</h3>
+            <ul class="list-group" id="noticeList" style="list-style: none; padding: 0;"></ul>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Notice</h3>
+                <span class="close-modal" onclick="AdminApp.closeModal('addModal')"><i class="fas fa-times"></i></span>
+            </div>
+            <form id="addNoticeForm">
+                <div class="form-group">
+                    <label>Notice Text (English)</label>
+                    <textarea id="noticeText" rows="2" required placeholder="Enter notice here..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Notice Text (Marathi)</label>
+                    <textarea id="noticeTextMr" rows="2" required placeholder="येथे सूचना लिहा..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Notice</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/transliteration.js"></script>
+    <script>
+        AdminApp.renderSidebar('notices');
+        Transliteration.enable('noticeTextMr');
+
+        const form = document.getElementById('addNoticeForm');
+        const list = document.getElementById('noticeList');
+
+        async function render() {
+            list.innerHTML = '<li>Loading...</li>';
+            const notices = await DataManager.getNotices();
+            list.innerHTML = notices.map((n, index) => {
+                const valEn = n.text_en;
+                const valMr = n.text_mr || '-';
+
+                return `
+                <li class="list-item">
+                    <div>
+                        <strong>EN:</strong> ${valEn}<br>
+                        <small style="color:var(--primary-color);">MR: ${valMr}</small>
+                    </div>
+                    <button class="btn-delete" onclick="remove(${n.id})">Delete</button>
+                </li>
+            `}).join('');
+        }
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+
+            const newNotice = {
+                text_en: document.getElementById('noticeText').value,
+                text_mr: document.getElementById('noticeTextMr').value
+            };
+
+            await DataManager.addNotice(newNotice);
+            form.reset();
+            AdminApp.closeModal('addModal');
+            render();
+        };
+
+        window.remove = async (id) => {
+            if (confirm('Delete this notice?')) {
+                await DataManager.deleteNotice(id);
+                render();
+            }
+        };
+
+        render();
+    </script>
+</body>
+
+</html>
